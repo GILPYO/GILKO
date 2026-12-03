@@ -1,0 +1,144 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>GILKO Game Studio 길코</title>
+  <meta name="title-ko" content="GILKO Game Studio 길코">
+  <meta name="title-en" content="GILKO Game Studio">
+  <meta name="description" content="길코 게임 스튜디오는 한 프레임까지 다듬어 게임을 만듭니다. 모바일과 PC(Steam). GILKO Game Studio makes games polished to the last frame, for mobile and PC.">
+  <meta property="og:title" content="GILKO Game Studio">
+  <meta property="og:description" content="한 프레임까지 다듬어 만드는 게임, 길코 게임 스튜디오">
+  <meta property="og:image" content="assets/lastline.webp">
+  <link rel="icon" href="assets/favicon.png">
+  <script>
+    (function () {
+      var q = new URLSearchParams(location.search).get("lang"), s = null;
+      try { s = localStorage.getItem("gilko-lang"); } catch (e) {}
+      var l = q || s || ((navigator.language || "").toLowerCase().indexOf("ko") === 0 ? "ko" : "en");
+      document.documentElement.lang = l === "en" ? "en" : "ko";
+    })();
+  </script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
+  <link rel="stylesheet" href="assets/style.css">
+  <script src="assets/lang.js" defer></script>
+</head>
+<body>
+  <header class="wrap site-header">
+    <a class="brand" href="./">
+      <img src="assets/mark.png" alt="" width="451" height="315">
+      <span>GILKO</span>
+    </a>
+    <div class="lang" role="group" aria-label="Language">
+      <button type="button" data-set="ko" aria-pressed="true">KO</button>
+      <button type="button" data-set="en" aria-pressed="false">EN</button>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero">
+      <div>
+        <h1>
+          <span data-l="ko">한 프레임까지 <br>다듬어 만드는 게임</span>
+          <span data-l="en">Games polished <br>to the last frame</span>
+        </h1>
+        <p data-l="ko">길코 게임 스튜디오는 손끝에 닿는 반응부터 화면 구석의 작은 글자 하나까지 직접 확인하며 게임을 만듭니다. 모바일에서 시작해 PC(Steam)로 이어갈 예정이며, 지금은 첫 번째 게임 LASTLINE을 만들고 있습니다.</p>
+        <p data-l="en">GILKO Game Studio checks every detail by hand, from how a tap feels to the smallest line of text in the corner of the screen. We're starting on mobile and heading to PC on Steam. Right now we're making our first game, LASTLINE.</p>
+      </div>
+      <img class="logo" src="assets/logo.png" alt="GILKO Game Studio" width="1261" height="1072">
+    </section>
+
+    <section class="band" aria-labelledby="lastline-title">
+      <div class="wrap">
+        <div class="band-inner">
+          <h2 id="lastline-title">LASTLINE</h2>
+          <span class="sr-only" data-l="ko">컨셉 아트: 바리케이드 뒤의 병사들이 밤하늘 아래 몰려오는 좀비 무리를 막아서고 있다.</span>
+          <span class="sr-only" data-l="en">Concept art: soldiers behind a barricade hold off a zombie horde under a night sky.</span>
+          <p>
+            <span class="status" data-l="ko">Android, iOS용으로 개발 중</span>
+            <span class="status" data-l="en">In development for Android and iOS</span>
+            <span data-l="ko">몰려드는 무리를 마지막 방어선에서 막아내는 모바일 디펜스 게임입니다. 길코의 첫 번째 게임으로, 출시 소식은 이 페이지에서 알려드릴게요.</span>
+            <span data-l="en">A mobile defense game where you hold the last line against the oncoming horde. It's our first game, and we'll announce the release on this page.</span>
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="wrap section split" aria-labelledby="work-title">
+      <h2 id="work-title"><span data-l="ko">만드는 방식</span><span data-l="en">How we make games</span></h2>
+      <ul class="work">
+        <li><div>
+          <strong data-l="ko">손맛은 프레임 단위로</strong><strong data-l="en">Feel, tuned frame by frame</strong>
+          <span data-l="ko">터치 한 번, 키 입력 한 번이 화면에 닿는 순간을 프레임 단위로 맞춥니다. 손에 붙는 느낌이 날 때까지 고칩니다.</span>
+          <span data-l="en">We time the moment every tap and keypress lands on screen, frame by frame, and keep adjusting until the controls feel right in your hands.</span>
+        </div></li>
+        <li><div>
+          <strong data-l="ko">아무도 안 볼 것 같은 곳까지</strong><strong data-l="en">Even where no one looks</strong>
+          <span data-l="ko">메뉴의 여백, 효과음 사이의 간격, 로딩 화면의 한 줄까지 다시 봅니다. 작은 어긋남이 쌓이면 게임 전체가 흐려지니까요.</span>
+          <span data-l="en">We revisit menu spacing, the gaps between sound effects and the single line on a loading screen. Small misalignments add up and blur the whole game.</span>
+        </div></li>
+        <li><div>
+          <strong data-l="ko">기기마다 따로 다듬기</strong><strong data-l="en">Tuned for every device</strong>
+          <span data-l="ko">모바일은 터치에, PC(Steam)는 키보드, 마우스, 컨트롤러에 맞춰 조작과 화면을 각각 다시 설계합니다.</span>
+          <span data-l="en">Touch on mobile; keyboard, mouse and controller on PC. We redesign the controls and screens for each platform instead of porting them as-is.</span>
+        </div></li>
+      </ul>
+    </section>
+
+    <section class="wrap section split" aria-labelledby="biz-title" id="business">
+      <h2 id="biz-title"><span data-l="ko">사업자 정보</span><span data-l="en">Business information</span></h2>
+      <dl class="facts">
+        <dt><span data-l="ko">상호</span><span data-l="en">Company</span></dt>
+        <dd><span data-l="ko">길코</span><span data-l="en">GILKO Game Studio</span></dd>
+        <dt><span data-l="ko">대표자</span><span data-l="en">Representative</span></dt>
+        <dd><span data-l="ko">홍길표</span><span data-l="en">Gil-pyo Hong</span></dd>
+        <dt><span data-l="ko">사업자등록번호</span><span data-l="en">Business registration no.</span></dt>
+        <dd>358-27-02073</dd>
+        <dt><span data-l="ko">주소</span><span data-l="en">Address</span></dt>
+        <dd>
+          <span data-l="ko">서울특별시 금천구 가산로9길 17, G밸리 노블루체 스위트 104동 1401호</span>
+          <span data-l="en">Unit 1401, Bldg 104, G-Valley Noble Luce Suite, 17 Gasan-ro 9-gil, Geumcheon-gu, Seoul, Republic of Korea</span>
+        </dd>
+        <dt><span data-l="ko">전화</span><span data-l="en">Phone</span></dt>
+        <dd><a href="tel:+821099738232"><span data-l="ko">010-9973-8232</span><span data-l="en">+82 10-9973-8232</span></a></dd>
+        <dt><span data-l="ko">이메일</span><span data-l="en">Email</span></dt>
+        <dd><a href="mailto:gilkostd@gmail.com">gilkostd@gmail.com</a></dd>
+      </dl>
+    </section>
+
+    <section class="wrap section split contact" aria-labelledby="support-title" id="support">
+      <h2 id="support-title"><span data-l="ko">고객지원</span><span data-l="en">Support</span></h2>
+      <div>
+        <p data-l="ko">게임 이용, 결제, 광고 제거 구매에 관한 문의는 이메일로 보내주세요. 게임 이름, 기기 모델, 문제가 생긴 상황을 함께 적어주시면 더 빨리 확인할 수 있습니다.</p>
+        <p data-l="en">For questions about gameplay, payments or the ad-free purchase, email us. Include the game name, your device model and what happened so we can look into it faster.</p>
+        <div class="contact-links">
+          <a class="button primary" href="mailto:gilkostd@gmail.com">
+            <span data-l="ko">이메일로 문의하기</span><span data-l="en">Email support</span>
+          </a>
+          <a class="button" href="privacy.html">
+            <span data-l="ko">개인정보처리방침</span><span data-l="en">Privacy policy</span>
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap">
+      <div>
+        <p class="biz" data-l="ko"><span>상호 길코</span><span>대표자 홍길표</span><span>사업자등록번호 358-27-02073</span></p>
+        <p class="biz" data-l="en"><span>GILKO</span><span>Representative Gil-pyo Hong</span><span>Business reg. no. 358-27-02073</span></p>
+        <p data-l="ko">서울특별시 금천구 가산로9길 17, G밸리 노블루체 스위트 104동 1401호</p>
+        <p data-l="en">Unit 1401, Bldg 104, 17 Gasan-ro 9-gil, Geumcheon-gu, Seoul, Korea</p>
+        <p class="biz"><span>Tel 010-9973-8232</span><span><a href="mailto:gilkostd@gmail.com">gilkostd@gmail.com</a></span></p>
+        <p>© <span data-year>2026</span> GILKO Game Studio</p>
+      </div>
+      <nav aria-label="Footer">
+        <a href="privacy.html"><span data-l="ko">개인정보처리방침</span><span data-l="en">Privacy policy</span></a>
+      </nav>
+    </div>
+  </footer>
+</body>
+</html>
