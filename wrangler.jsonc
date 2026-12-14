@@ -1,8 +1,12 @@
 {
   "name": "gilko",
+  "main": "src/worker.js",
   "compatibility_date": "2026-12-01",
   "assets": {
     "directory": "./public",
-    "not_found_handling": "404-page"
+    "binding": "ASSETS",
+    "not_found_handling": "404-page",
+    // Only video requests go through the Worker (for Range support); everything else is served directly.
+    "run_worker_first": ["/assets/*.mp4"]
   }
 }
