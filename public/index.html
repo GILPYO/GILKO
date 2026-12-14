@@ -26,6 +26,7 @@
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=IBM+Plex+Sans+KR:wght@400;500;600&display=swap">
   <link rel="stylesheet" href="assets/style.css">
   <script src="assets/lang.js" defer></script>
+  <script src="assets/trailer.js" defer></script>
 </head>
 <body>
   <header class="wrap site-header">
@@ -51,19 +52,33 @@
       <img class="logo" src="assets/logo.svg" alt="GILKO Game Studio" width="260" height="132">
     </section>
 
-    <section class="band" aria-labelledby="lastline-title">
+    <section class="ll" aria-labelledby="lastline-title">
       <div class="wrap">
-        <div class="band-inner">
+        <div class="ll-head">
           <h2 id="lastline-title">LASTLINE</h2>
-          <span class="sr-only" data-l="ko">컨셉 아트: 바리케이드 뒤의 병사들이 밤하늘 아래 몰려오는 좀비 무리를 막아서고 있다.</span>
-          <span class="sr-only" data-l="en">Concept art: soldiers behind a barricade hold off a zombie horde under a night sky.</span>
-          <p>
+          <div>
             <span class="status" data-l="ko">Android, iOS용으로 개발 중</span>
             <span class="status" data-l="en">In development for Android and iOS</span>
-            <span data-l="ko">몰려드는 무리를 마지막 방어선에서 막아내는 모바일 디펜스 게임입니다. 길코의 첫 번째 게임으로, 출시 소식은 이 페이지에서 알려드릴게요.</span>
-            <span data-l="en">A mobile defense game where you hold the last line against the oncoming horde. It's our first game, and we'll announce the release on this page.</span>
-          </p>
+            <p class="ll-desc"><span data-l="ko">몰려드는 좀비 떼를 마지막 방어선에서 막아내는 모바일 디펜스 게임입니다. 길코의 첫 번째 게임으로, 출시 소식은 이 페이지에서 알려드릴게요.</span><span data-l="en">A mobile defense game where you hold the last line against an oncoming zombie horde. It's our first game, and we'll announce the release on this page.</span></p>
+          </div>
         </div>
+        <div class="trailer">
+          <video class="trailer-video" autoplay muted loop playsinline preload="metadata" poster="assets/lastline-trailer-poster.webp" aria-label="LASTLINE trailer">
+            <source src="assets/lastline-trailer-480.mp4" type="video/mp4" media="(max-width: 760px)">
+            <source src="assets/lastline-trailer-720.mp4" type="video/mp4">
+          </video>
+          <button class="trailer-toggle" type="button" aria-label="Pause trailer"><span class="ico" aria-hidden="true"></span></button>
+        </div>
+        <ul class="feats">
+          <li><strong data-l="ko">쓸어버려라</strong><strong data-l="en">Unleash firepower</strong>
+            <span data-l="ko">기관총과 화염방사기로 밀려드는 좀비 떼를 막아냅니다</span><span data-l="en">Mow down the horde with machine guns and flamethrowers</span></li>
+          <li><strong data-l="ko">지원을 요청하라</strong><strong data-l="en">Call for support</strong>
+            <span data-l="ko">공습, 155mm 견인포 포격 등 여러 지원 화력으로 위기를 넘깁니다</span><span data-l="en">Air strikes, 155mm towed artillery and more help you hold through the worst waves</span></li>
+          <li><strong data-l="ko">카드를 골라라</strong><strong data-l="en">Choose your power</strong>
+            <span data-l="ko">스테이지를 깰 때마다 고르는 카드 한 장이 전략을 바꿉니다</span><span data-l="en">Every stage clear offers a card that changes your strategy</span></li>
+          <li><strong data-l="ko">더 강해져라</strong><strong data-l="en">Get stronger</strong>
+            <span data-l="ko">스킬 트리로 유닛을 키워 끝까지 버티는 방어선을 만듭니다</span><span data-l="en">Level up your units through skill trees and hold to the end</span></li>
+        </ul>
       </div>
     </section>
 

@@ -76,34 +76,72 @@ html[lang="en"] .hero h1 { font-stretch: 112%; }
 .hero p { margin: 0; max-width: 34em; color: var(--slate); font-size: 1.125rem; }
 .hero .logo { width: 100%; max-width: 360px; justify-self: end; }
 
-/* LASTLINE band: full-bleed concept art cut into the logo's slanted parallelogram */
-.band {
-  --h: clamp(340px, 46vw, 620px);
-  --cut: calc(var(--h) * 0.4);
-  position: relative; margin: 0 calc(var(--cut) * -0.5);
-  min-height: var(--h);
-  background: var(--ink-deep) url("lastline.webp") center 45% / cover no-repeat;
-  color: var(--cream);
+/* LASTLINE trailer section */
+.ll {
+  --cut: clamp(140px, 18vw, 260px);
+  position: relative; isolation: isolate;
+  padding: clamp(72px, 9vw, 120px) 0;
+}
+.ll::before {
+  content: ""; position: absolute; z-index: -1; top: 0; bottom: 0;
+  left: calc(var(--cut) * -0.5); right: calc(var(--cut) * -0.5);
+  background:
+    linear-gradient(180deg, rgba(21, 28, 38, 0.82), rgba(21, 28, 38, 0.93)),
+    url("lastline.webp") center 40% / cover no-repeat;
   clip-path: polygon(var(--cut) 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%);
-  display: flex; align-items: flex-end;
 }
-.band::before {
-  content: ""; position: absolute; inset: 0;
-  background: linear-gradient(to top, rgba(21, 28, 38, 0.94) 0%, rgba(21, 28, 38, 0.6) 32%, rgba(21, 28, 38, 0) 62%);
-}
-.band .wrap { position: relative; padding-left: calc(var(--cut) * 0.5 + var(--gutter)); padding-right: calc(var(--cut) * 0.5 + var(--gutter)); max-width: calc(var(--max) + var(--cut)); }
-.band-inner { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px 40px; padding: 48px 0 44px; }
-.band h2 {
+.ll h2 {
   margin: 0; font-family: var(--display); font-stretch: 125%; font-weight: 800;
-  font-size: clamp(2.6rem, 9vw, 7rem); line-height: 0.9; letter-spacing: -0.01em;
-  text-shadow: 0 2px 24px rgba(0, 0, 0, 0.45);
+  line-height: 0.9; letter-spacing: -0.01em; color: var(--cream);
 }
-.band p { margin: 0; max-width: 24em; font-weight: 500; }
-.band .status {
+.ll .status {
   display: block; width: fit-content; margin-bottom: 12px; padding: 3px 18px;
   background: var(--sand); color: var(--ink); font-size: 0.8125rem; font-weight: 600;
   clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
 }
+.ll-desc { margin: 0; color: #d9d4cc; font-weight: 500; }
+
+/* Video frame: exact 16:9, chamfered corners like a hazard plate */
+.trailer { --c: 22px; position: relative; aspect-ratio: 16 / 9; filter: drop-shadow(0 28px 48px rgba(0, 0, 0, 0.55)); }
+.trailer::before, .trailer-video {
+  clip-path: polygon(var(--c) 0, 100% 0, 100% calc(100% - var(--c)), calc(100% - var(--c)) 100%, 0 100%, 0 var(--c));
+}
+.trailer::before {
+  content: ""; position: absolute; inset: 0;
+  background: linear-gradient(135deg, var(--sand) 0%, rgba(202, 174, 136, 0.18) 28%, rgba(202, 174, 136, 0.18) 72%, var(--sand) 100%);
+}
+.trailer-video {
+  position: absolute; inset: 1px; width: calc(100% - 2px); height: calc(100% - 2px);
+  object-fit: cover; background: #000; display: block;
+}
+.trailer-toggle {
+  position: absolute; right: calc(var(--c) + 12px); bottom: 14px;
+  width: 40px; height: 40px; display: grid; place-items: center; cursor: pointer;
+  border: 1px solid rgba(244, 238, 230, 0.25); border-radius: 50%;
+  background: rgba(21, 28, 38, 0.55); color: var(--cream);
+  -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  opacity: 0.75; transition: opacity 0.2s, border-color 0.2s;
+}
+.trailer:hover .trailer-toggle, .trailer-toggle:focus-visible { opacity: 1; border-color: var(--sand); }
+.trailer-toggle .ico { width: 12px; height: 14px; border-left: 4px solid currentColor; border-right: 4px solid currentColor; }
+.trailer.is-paused .trailer-toggle .ico {
+  width: 0; height: 0; border-style: solid; border-width: 7px 0 7px 12px;
+  border-color: transparent transparent transparent currentColor; margin-left: 3px;
+}
+
+.feats { list-style: none; margin: 0; padding: 0; }
+.feats strong { display: block; font-weight: 600; color: var(--cream); }
+.feats span { display: block; color: var(--slate); font-size: 0.9375rem; line-height: 1.6; }
+
+/* Title row, full-width theater, four features below */
+.ll h2 { font-size: clamp(2.8rem, 8.5vw, 6.5rem); }
+.ll .ll-head {
+  display: grid; grid-template-columns: auto minmax(0, 24em); justify-content: space-between;
+  align-items: end; gap: 20px 48px; margin-bottom: clamp(28px, 4vw, 44px);
+}
+.ll .feats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: clamp(32px, 4vw, 48px); }
+.ll .feats li { border-top: 1px solid rgba(202, 174, 136, 0.35); padding-top: 16px; }
+.ll .feats strong { margin-bottom: 4px; }
 
 .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
@@ -176,13 +214,16 @@ html[lang="en"] .hero h1 { font-stretch: 112%; }
   .facts { grid-template-columns: 1fr; }
   .facts dt { padding-bottom: 0; border-bottom: 0; }
   .facts dd { padding-top: 2px; }
-  .band { --h: 420px; --cut: 80px; margin: 0 calc(var(--cut) * -0.5) 0 0; background-image: url("lastline-sm.webp"); background-position: 64% center; clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
-  .band .wrap { padding-left: var(--gutter); padding-right: calc(var(--cut) + var(--gutter)); }
-  .band-inner { padding: 32px 0; }
+  .ll { --cut: 80px; }
+  .ll::before { left: 0; right: calc(var(--cut) * -0.5); background-image: linear-gradient(180deg, rgba(21, 28, 38, 0.82), rgba(21, 28, 38, 0.93)), url("lastline-sm.webp"); clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
+  .ll .ll-head { grid-template-columns: 1fr; }
+  .ll .feats { grid-template-columns: 1fr; gap: 0; }
+  .ll .feats li { padding: 14px 0; }
+  .trailer { --c: 14px; }
   .toc { columns: 1; }
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .band { animation: slide-in 0.9s cubic-bezier(.2,.7,.2,1) both; }
-  @keyframes slide-in { from { transform: translateX(-6%); opacity: 0; } to { transform: none; opacity: 1; } }
+@media (min-width: 761px) and (max-width: 900px) {
+  .ll .feats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
+
