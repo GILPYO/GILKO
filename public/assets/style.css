@@ -100,8 +100,40 @@ html[lang="en"] .hero h1 { font-stretch: 112%; }
   clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
 }
 .ll-desc { margin: 0; color: #d9d4cc; font-weight: 500; }
-.store-links { display: grid; grid-template-columns: repeat(2, minmax(0, 168px)); justify-content: start; gap: 12px; width: 100%; margin-top: 20px; }
-.store-links .button { justify-content: center; padding-inline: 12px; white-space: nowrap; }
+.store-links { display: grid; grid-template-columns: repeat(2, minmax(0, 196px)); justify-content: start; gap: 14px; width: 100%; margin-top: 20px; padding-bottom: 6px; }
+/* Store buttons: a raised plate you can push down, with an occasional glint */
+.store-links .button.primary {
+  position: relative; overflow: hidden; justify-content: center; gap: 10px; min-height: 66px; padding: 10px 12px; white-space: nowrap;
+  border: 0; border-radius: 12px; color: var(--ink);
+  --face: linear-gradient(180deg, #f6ead2 0%, var(--sand) 62%, #b99c6e 100%); --edge: #6f5a39;
+  background: var(--face);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 6px 0 var(--edge), 0 14px 24px rgba(0, 0, 0, 0.45);
+  transition: transform 0.12s ease, box-shadow 0.12s ease, filter 0.12s ease;
+}
+.store-links .button.primary.apple { --face: linear-gradient(180deg, #ffffff 0%, #e6e8ec 62%, #c2c6cd 100%); --edge: #777d87; }
+.store-links .button.primary::after {
+  content: ""; position: absolute; top: 0; bottom: 0; left: -60%; width: 40%; pointer-events: none;
+  background: linear-gradient(100deg, transparent, rgba(255, 255, 255, 0.75), transparent);
+  transform: skewX(-18deg); animation: glint 4.5s ease-in-out infinite;
+}
+.store-links .button.primary + .button.primary::after { animation-delay: 0.25s; }
+.store-links .button.primary:hover {
+  color: var(--ink); filter: brightness(1.07); transform: translateY(-2px);
+  background: var(--face);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 8px 0 var(--edge), 0 20px 30px rgba(0, 0, 0, 0.5);
+}
+.store-links .button.primary:active {
+  transform: translateY(5px);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.75), 0 1px 0 var(--edge), 0 4px 8px rgba(0, 0, 0, 0.4);
+}
+.store-text { display: grid; line-height: 1.25; text-align: left; }
+.store-text small { font-size: 0.75rem; font-weight: 600; }
+.store-text b { font-size: 1.125rem; font-weight: 700; }
+@keyframes glint { 0%, 60% { left: -60%; } 85%, 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) {
+  .store-links .button.primary { transition: none; }
+  .store-links .button.primary::after { display: none; }
+}
 
 /* Video frame: exact 16:9, chamfered corners like a hazard plate */
 .trailer { --c: 22px; position: relative; aspect-ratio: 16 / 9; filter: drop-shadow(0 28px 48px rgba(0, 0, 0, 0.55)); }
