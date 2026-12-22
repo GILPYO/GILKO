@@ -100,7 +100,8 @@ html[lang="en"] .hero h1 { font-stretch: 112%; }
   clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
 }
 .ll-desc { margin: 0; color: #d9d4cc; font-weight: 500; }
-.store-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
+.store-links { display: grid; grid-template-columns: repeat(2, minmax(0, 168px)); justify-content: start; gap: 12px; width: 100%; margin-top: 20px; }
+.store-links .button { justify-content: center; padding-inline: 12px; white-space: nowrap; }
 
 /* Video frame: exact 16:9, chamfered corners like a hazard plate */
 .trailer { --c: 22px; position: relative; aspect-ratio: 16 / 9; filter: drop-shadow(0 28px 48px rgba(0, 0, 0, 0.55)); }
@@ -136,10 +137,8 @@ html[lang="en"] .hero h1 { font-stretch: 112%; }
 
 /* Title row, full-width theater, four features below */
 .ll h2 { font-size: clamp(2.8rem, 8.5vw, 6.5rem); }
-.ll .ll-head {
-  display: grid; grid-template-columns: auto minmax(0, 24em); justify-content: space-between;
-  align-items: end; gap: 20px 48px; margin-bottom: clamp(28px, 4vw, 44px);
-}
+.ll .ll-head { display: grid; justify-items: start; gap: 24px; margin-bottom: clamp(28px, 4vw, 44px); }
+.ll-desc { max-width: 34em; }
 .ll .feats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 24px; margin-top: clamp(32px, 4vw, 48px); }
 .ll .feats li { border-top: 1px solid rgba(202, 174, 136, 0.35); padding-top: 16px; }
 .ll .feats strong { margin-bottom: 4px; }
@@ -217,7 +216,6 @@ html[lang="en"] .hero h1 { font-stretch: 112%; }
   .facts dd { padding-top: 2px; }
   .ll { --cut: 80px; }
   .ll::before { left: 0; right: calc(var(--cut) * -0.5); background-image: linear-gradient(180deg, rgba(21, 28, 38, 0.82), rgba(21, 28, 38, 0.93)), url("lastline-sm.webp"); clip-path: polygon(0 0, 100% 0, calc(100% - var(--cut)) 100%, 0 100%); }
-  .ll .ll-head { grid-template-columns: 1fr; }
   .ll .feats { grid-template-columns: 1fr; gap: 0; }
   .ll .feats li { padding: 14px 0; }
   .trailer { --c: 14px; }
