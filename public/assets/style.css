@@ -100,6 +100,7 @@ html[lang="en"] .hero h1 { font-stretch: 112%; }
   clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%);
 }
 .ll-desc { margin: 0; color: #d9d4cc; font-weight: 500; }
+.store-links { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 20px; }
 
 /* Video frame: exact 16:9, chamfered corners like a hazard plate */
 .trailer { --c: 22px; position: relative; aspect-ratio: 16 / 9; filter: drop-shadow(0 28px 48px rgba(0, 0, 0, 0.55)); }
